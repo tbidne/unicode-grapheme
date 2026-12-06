@@ -22,4 +22,3 @@ program-options
     -Wno-unticked-promoted-constructors
 
 optimization: 2
-test-show-details: direct

@@ -15,8 +15,8 @@
         { pkgs, ... }:
         let
           hlib = pkgs.haskell.lib;
-          ghc-version = "ghc9102";
-          compiler = pkgs.haskell.packages."${ghc-version}".override { overrides = _: _: { }; };
+          ghc-version = "ghc9125";
+          compiler = pkgs.haskell.packages."${ghc-version}";
           compilerPkgs = {
             inherit compiler pkgs;
           };
@@ -27,12 +27,6 @@
               inherit compiler pkgs returnShellEnv;
               name = "unicode-grapheme";
               root = ./lib/unicode-grapheme;
-
-              devTools = [
-                (hlib.dontCheck compiler.cabal-fmt)
-                (hlib.dontCheck compiler.haskell-language-server)
-                pkgs.nixfmt-rfc-style
-              ];
             };
         in
         {
@@ -43,6 +37,7 @@
 
           apps = {
             format = nix-hs-utils.format compilerPkgs;
+            lint = nix-hs-utils.lint compilerPkgs;
           };
         };
       systems = [
